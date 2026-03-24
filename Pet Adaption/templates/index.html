@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Adaption | Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="dashboard-body">
+    <div class="ambient ambient-left"></div>
+    <div class="ambient ambient-right"></div>
+
+    <header class="topbar">
+        <div>
+            <p class="eyebrow">Pet Adaption Website</p>
+            <h1 class="giant-heading">Hello, {{ user_name }}. Your next best friend might be here.</h1>
+        </div>
+        <button id="logoutBtn" class="ghost-btn">Logout</button>
+    </header>
+
+    <main class="dashboard-grid">
+        <section class="hero-panel">
+            <div class="hero-copy">
+                <p class="eyebrow">Pet Adaption Platform</p>
+                <h2>Find a pet with heart, not just a listing.</h2>
+                <p>Explore curated profiles, warm storytelling, and a modern adoption interface built with HTML, CSS, JavaScript, and Python.</p>
+            </div>
+            <div class="stats-row">
+                <article>
+                    <strong id="petCount">0</strong>
+                    <span>Available pets</span>
+                </article>
+                <article>
+                    <strong>24/7</strong>
+                    <span>Access to your account</span>
+                </article>
+                <article>
+                    <strong>100%</strong>
+                    <span>Responsive design</span>
+                </article>
+            </div>
+        </section>
+
+        <section class="filter-panel">
+            <p class="eyebrow">Quick search</p>
+            <label class="search-field">
+                <span>Search by name, species, or breed</span>
+                <input id="petSearch" type="text" placeholder="Try Luna, Dog, Rabbit...">
+            </label>
+        </section>
+
+        <section class="match-panel">
+            <div class="section-heading">
+                <h3>PawMatch Studio</h3>
+                <p>Answer a few questions and let the app suggest the pet that best fits your lifestyle.</p>
+            </div>
+            <form id="matchForm" class="match-form">
+                <label>
+                    <span>Your preferred pet energy</span>
+                    <select name="energy" required>
+                        <option value="">Choose one</option>
+                        <option value="low">Low and relaxed</option>
+                        <option value="medium">Balanced</option>
+                        <option value="high">High and playful</option>
+                    </select>
+                </label>
+                <label>
+                    <span>Your home setup</span>
+                    <select name="home" required>
+                        <option value="">Choose one</option>
+                        <option value="apartment">Apartment</option>
+                        <option value="house">House</option>
+                    </select>
+                </label>
+                <label>
+                    <span>Your adoption experience</span>
+                    <select name="experience" required>
+                        <option value="">Choose one</option>
+                        <option value="first-time">First-time adopter</option>
+                        <option value="experienced">Experienced adopter</option>
+                    </select>
+                </label>
+                <label>
+                    <span>Your household style</span>
+                    <select name="company" required>
+                        <option value="">Choose one</option>
+                        <option value="solo">Mostly solo</option>
+                        <option value="quiet">Quiet home</option>
+                        <option value="family">Family home</option>
+                    </select>
+                </label>
+                <label>
+                    <span>The vibe you want most</span>
+                    <select name="vibe" required>
+                        <option value="">Choose one</option>
+                        <option value="calm">Calm companion</option>
+                        <option value="active">Adventure partner</option>
+                        <option value="gentle">Gentle comfort</option>
+                    </select>
+                </label>
+                <button type="submit" class="primary-btn">Find my match</button>
+                <p id="matchMessage" class="form-message"></p>
+            </form>
+
+            <div id="matchResult" class="match-result hidden"></div>
+        </section>
+
+        <section class="pet-section">
+            <div class="section-heading">
+                <h3>Meet the pets</h3>
+                <p>Fresh profiles loaded from the Python backend.</p>
+            </div>
+            <div id="petGrid" class="pet-grid"></div>
+        </section>
+
+        <div id="petDetailModal" class="pet-modal hidden" aria-hidden="true">
+            <div class="pet-modal-backdrop" data-close="true"></div>
+            <div class="pet-modal-card">
+                <button id="closePetModal" class="modal-close" type="button">Close</button>
+                <div id="petDetailContent"></div>
+            </div>
+        </div>
+
+        <section class="support-panel">
+            <div class="section-heading">
+                <h3>Support System</h3>
+                <p>Need help with adoption, owner contact, or the application process? Our support team is available daily.</p>
+            </div>
+            <div class="info-grid">
+                <article class="info-card">
+                    <h4>Help Desk</h4>
+                    <p>Call: +91 1800 123 7788</p>
+                    <p>Email: support@petadaption.in</p>
+                </article>
+                <article class="info-card">
+                    <h4>Adoption Hours</h4>
+                    <p>Monday to Saturday</p>
+                    <p>9:00 AM to 7:00 PM</p>
+                </article>
+                <article class="info-card">
+                    <h4>Emergency Support</h4>
+                    <p>Chat and callback help for urgent pet care questions.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="terms-panel">
+            <div class="section-heading">
+                <h3>Terms and Condition</h3>
+                <p>Please review these points before submitting any pet application.</p>
+            </div>
+            <div class="terms-list">
+                <p>Applicants must provide genuine contact details and a safe home environment for the pet.</p>
+                <p>All pet applications are reviewed before final owner approval and handover.</p>
+                <p>Support contact details and owner information should be used only for adoption-related communication.</p>
+                <p>The website is for responsible pet adaption and not for resale, abuse, or commercial misuse.</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

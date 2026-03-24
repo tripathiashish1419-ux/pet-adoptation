@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Adaption | Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="auth-body">
+    <main class="auth-shell">
+        <section class="brand-panel">
+            <div class="brand-badge">Pet Adaption</div>
+            <h1>Adopt a friend with a calmer, warmer digital experience.</h1>
+            <p>Browse companion profiles, sign in securely, and start the journey toward a loving home.</p>
+            <div class="feature-stack">
+                <article>
+                    <span>01</span>
+                    <div>
+                        <h2>Thoughtful adoption UI</h2>
+                        <p>A boutique look with soft gradients, layered textures, and welcoming details.</p>
+                    </div>
+                </article>
+                <article>
+                    <span>02</span>
+                    <div>
+                        <h2>Fast account access</h2>
+                        <p>Register or sign in to manage your pet discovery flow with minimal friction.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="auth-card">
+            <div class="auth-card-header">
+                <p class="eyebrow">Pet Adaption</p>
+                <h2>Login to continue</h2>
+                <p>Use your account to explore available pets near you.</p>
+            </div>
+
+            <form id="loginForm" class="auth-form">
+                <label>
+                    <span>Email</span>
+                    <input type="email" name="email" placeholder="you@example.com" required>
+                </label>
+                <label>
+                    <span>Password</span>
+                    <input type="password" name="password" placeholder="Enter your password" required>
+                </label>
+                <button type="submit" class="primary-btn">Login</button>
+                <p id="loginMessage" class="form-message"></p>
+            </form>
+
+            <p class="auth-switch">New here? <a href="/register">Create an account</a></p>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/login.js') }}"></script>
+</body>
+</html>
